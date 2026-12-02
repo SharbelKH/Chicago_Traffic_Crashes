@@ -14,6 +14,8 @@ This repository will contain the analysis notebook, dashboard evidence, slides, 
 
 ## Project requirements to plan for
 
+Start with [`team_project_guide.ipynb`](team_project_guide.ipynb). It runs through Person 1, then Person 2, Person 3, and Person 4 in separate, continuous sections. Each instruction cell is followed by a small code template and a check or explanation prompt. The functions deliberately raise `NotImplementedError` until their owner implements them, and the final `main()` call is commented out. Work in personal copies; Person 4 assembles the reviewed sections at the end to avoid conflicting edits.
+
 - Describe and explore the dataset, including dimensions, column types, missing values, and value ranges.
 - Produce and explain four results: grouping, frequent pattern mining, forecasting, and spatial clustering.
 - Show the results in a dashboard with team names and the dataset name.
@@ -22,4 +24,15 @@ This repository will contain the analysis notebook, dashboard evidence, slides, 
 
 ## Reproducibility
 
-Setup and run instructions will be added when the group agrees on the tools. The notebook should read `dataset.csv` from the repository and explain the selection and analysis-specific exclusions above.
+Use the existing local `PF` virtual environment and install the package list:
+
+```bash
+source PF/bin/activate
+python -m pip install -r requirements.txt
+```
+
+Open the repository folder in VS Code with the Python and Jupyter extensions installed. Open the `.ipynb` notebook and use **Select Kernel** (upper right) to choose `PF/bin/python`. VS Code notebooks need `ipykernel` in that environment; the JupyterLab app is unnecessary.
+
+Each teammate should create their own local environment, for example `python3 -m venv .venv`, activate it (`source .venv/bin/activate` on macOS/Linux or `.venv\Scripts\Activate.ps1` in Windows PowerShell), and install from the same `requirements.txt`. Virtual environments are ignored by Git.
+
+The notebook should read `dataset.csv` from the repository and explain the selection and analysis-specific exclusions above. A single HTML page of Plotly charts is enough for the planned dashboard, so Dash and GeoPandas are not needed for this version.
