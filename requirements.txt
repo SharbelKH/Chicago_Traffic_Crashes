@@ -5,3 +5,4 @@ scikit-learn
 mlxtend
 prophet
 ipykernel
+nbformat>=4.2
